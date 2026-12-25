@@ -1,4 +1,10 @@
-# vecski
+<h1>
+  <a name="vecski"></a>
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/brand/vecski-compact.jpg">
+    <img src="docs/brand/vecski.jpg" width="100%" alt="Vecski — Move between embedding models.">
+  </picture>
+</h1>
 
 A small, fast Rust API server that **translates embeddings between models**.
 Give it a few thousand texts embedded by both an old model and a new model, and
@@ -6,6 +12,8 @@ it fits a closed-form linear map (centered orthogonal Procrustes or ridge
 regression), reports held-out retrieval metrics next to a mean-vector baseline,
 and then applies the map at ~100k vectors/s per node. Humans use it with `curl`;
 agents use it through `/llms.txt` and `/openapi.json`.
+
+[**Quick start**](#quick-start) · [API](#api) · [Performance](#performance) · [Translation limits](#what-translation-can-and-cannot-do)
 
 The design follows the findings in [`research/`](research/): orthogonal maps
 are the safe default at ≤50k pairs, ~10–20× the embedding dimension in pairs is
